@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALCLIFE · 生活计算</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232b9bf5'/><text x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='monospace'>=</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <div class="head"><div class="ic">◫</div><div><h1>CALCLIFE</h1><p>生活计算 · 每一笔都算数</p></div></div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-c="loan">房贷</button>
+    <button class="tab" data-c="tax">个税</button>
+    <button class="tab" data-c="salary">薪资</button>
+    <button class="tab" data-c="interest">利息</button>
+  </div>
+  <div class="calc" id="calc">
+
+    <section class="view active" id="v-loan">
+      <div class="row"><label>贷款总额（万元）</label><input type="text" id="loanP" value="100"></div>
+      <div class="row"><label>年利率（%）</label><input type="text" id="loanR" value="4.2"></div>
+      <div class="row"><label>贷款年限</label><input type="text" id="loanY" value="30"></div>
+      <div class="row"><label>还款方式</label><select id="loanM"><option value="equal">等额本息</option><option value="principal">等额本金</option></select></div>
+      <div class="result"><div><span>月供</span><strong id="loanMonth">—</strong></div><div><span>总利息</span><strong id="loanInterest">—</strong></div></div>
+    </section>
+
+    <section class="view" id="v-tax">
+      <div class="row"><label>税前月薪（元）</label><input type="text" id="taxS" value="15000"></div>
+      <div class="row"><label>五险一金（元）</label><input type="text" id="taxIns" value="3000"></div>
+      <div class="row"><label>专项附加扣除（元/月）</label><input type="text" id="taxDed" value="1000"></div>
+      <div class="result"><div><span>应纳税额</span><strong id="taxPay">—</strong></div><div><span>税后到手</span><strong id="taxNet">—</strong></div></div>
+    </section>
+
+    <section class="view" id="v-salary">
+      <div class="row"><label>月薪（元）</label><input type="text" id="salM" value="12000"></div>
+      <div class="row"><label>年薪月数</label><input type="text" id="salMonths" value="13"></div>
+      <div class="row"><label>公积金比例（%）</label><input type="text" id="salFund" value="12"></div>
+      <div class="result"><div><span>年薪总额</span><strong id="salYear">—</strong></div><div><span>月公积金</span><strong id="salGjj">—</strong></div></div>
+    </section>
+
+    <section class="view" id="v-interest">
+      <div class="row"><label>本金（元）</label><input type="text" id="intP" value="100000"></div>
+      <div class="row"><label>年利率（%）</label><input type="text" id="intR" value="3.5"></div>
+      <div class="row"><label>存期（年）</label><input type="text" id="intY" value="3"></div>
+      <div class="row"><label>计息方式</label><select id="intM"><option value="simple">单利</option><option value="compound">复利</option></select></div>
+      <div class="result"><div><span>利息</span><strong id="intVal">—</strong></div><div><span>本息合计</span><strong id="intTotal">—</strong></div></div>
+    </section>
+
+  </div>
+  <div class="foot">CALCLIFE · 结果仅供参考</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
